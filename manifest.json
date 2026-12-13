@@ -1,8 +1,8 @@
 {
 	"id": "rainbow-brackets",
 	"name": "Rainbow Brackets",
-	"version": "1.0.2",
-	"minAppVersion": "1.0.0",
+	"version": "1.1.0",
+	"minAppVersion": "1.1.7",
 	"description": "Color brackets by nesting depth, highlight the pair at the cursor and mark unmatched brackets in red.",
 	"author": "yndarra",
 	"authorUrl": "https://github.com/yndarra",

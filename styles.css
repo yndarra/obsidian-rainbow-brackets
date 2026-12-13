@@ -1,20 +1,25 @@
 /* Bracket colors by nesting depth, separately for dark and light themes.
-   To change them, override these variables in a CSS snippet
-   (Settings → Appearance → CSS snippets). */
+   Change them in the plugin settings: they are written to <body> as --rb-dark-N / --rb-light-N,
+   and the values after the comma are the defaults (keep them in sync with DEFAULT_COLORS in main.js).
+   A CSS snippet that sets --rb-N directly (Settings → Appearance → CSS snippets) still wins. */
 body.theme-dark {
-	--rb-0: #ffb20d; /* level 1 — amber */
-	--rb-1: #da70d6; /* level 2 — orchid */
-	--rb-2: #4fc1ff; /* level 3 — light blue */
-	--rb-3: #6fdc8c; /* level 4 — green, then the cycle repeats */
-	--rb-bad: #ff4d4d;
+	--rb-0: var(--rb-dark-0, #ffb20d); /* level 1 — amber */
+	--rb-1: var(--rb-dark-1, #da70d6); /* level 2 — orchid */
+	--rb-2: var(--rb-dark-2, #4fc1ff); /* level 3 — light blue */
+	--rb-3: var(--rb-dark-3, #6fdc8c); /* level 4 — green */
+	--rb-4: var(--rb-dark-4, #9d8cff); /* level 5 — violet */
+	--rb-5: var(--rb-dark-5, #3fd1c1); /* level 6 — teal */
+	--rb-bad: var(--rb-dark-bad, #ff4d4d);
 	--rb-active-bg: rgba(255, 255, 255, 0.18);
 }
 body.theme-light {
-	--rb-0: #c57815;
-	--rb-1: #a626a4;
-	--rb-2: #0070c1;
-	--rb-3: #2e8b57;
-	--rb-bad: #e00000;
+	--rb-0: var(--rb-light-0, #c57815);
+	--rb-1: var(--rb-light-1, #a626a4);
+	--rb-2: var(--rb-light-2, #0070c1);
+	--rb-3: var(--rb-light-3, #2e8b57);
+	--rb-4: var(--rb-light-4, #5a4bd1);
+	--rb-5: var(--rb-light-5, #138a7e);
+	--rb-bad: var(--rb-light-bad, #e00000);
 	--rb-active-bg: rgba(0, 0, 0, 0.12);
 }
 
@@ -22,6 +27,8 @@ body.theme-light {
 .rb-depth-1 { color: var(--rb-1); }
 .rb-depth-2 { color: var(--rb-2); }
 .rb-depth-3 { color: var(--rb-3); }
+.rb-depth-4 { color: var(--rb-4); }
+.rb-depth-5 { color: var(--rb-5); }
 
 /* Unmatched bracket — red with a dotted underline so it stands out
    (border instead of text-decoration: the latter is only partially supported on mobile) */
@@ -31,11 +38,22 @@ body.theme-light {
 	font-weight: bold;
 }
 
-/* Pair at the cursor — background and an inner bottom line.
+/* Pair at the cursor (in Reading view — under the mouse) — background and an inner bottom line.
    No side borders/outline: they sit exactly where the cursor is drawn and hide it.
    No font-weight change either, so text doesn't shift. */
 .rb-active {
 	background-color: var(--rb-active-bg);
 	box-shadow: inset 0 -2px 0 currentColor;
 	border-radius: 2px;
+}
+
+/* Export to PDF / printing: brackets look like ordinary text */
+@media print {
+	.rb-bracket {
+		color: inherit;
+		font-weight: inherit;
+		border-bottom: none;
+		background-color: transparent;
+		box-shadow: none;
+	}
 }
